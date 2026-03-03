@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Mnkuu ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', cursive;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+  color: white;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  padding: 40px;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 40px;
+  margin-top: 50px;
+}
+
+p {
+  font-size: 22px;
+  margin: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff1493;
+  cursor: pointer;
+  margin-top: 30px;
+}
+
+button:hover {
+  background: #ffe6f2;
+}
+
+/* Falling Hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Hey Mnkuu ❤️</h1>
+  <p>Jab bhi tum haste ho, meri duniya bright ho jaati hai ✨</p>
+  <p>Tum meri life ka sabse pyara hissa ho 💕</p>
+  <button onclick="nextPage(2)">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>You Are Special 💖</h1>
+  <p>Tumhari smile meri weakness hai 😍</p>
+  <p>Main har din sirf tumhe aur zyada pasand karne lagta hu 💓</p>
+  <p>Har moment tumhare saath perfect lagta hai 🌸</p>
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>My Heart Says 💞</h1>
+  <p>Tum meri khushi ho 😊</p>
+  <p>Tum meri sukoon ho 🌙</p>
+  <p>Aur sabse important... Tum meri jaan ho ❤️</p>
+  <button onclick="nextPage(4)">Last Page ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1 style="font-size:70px;">I LOVE YOU ❤️</h1>
+  <p style="font-size:30px;">Forever & Always 💍</p>
+</div>
+
+<script>
+function nextPage(pageNumber) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + pageNumber).classList.add("active");
+}
+
+// Create Falling Hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
